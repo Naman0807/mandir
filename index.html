@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compare designs | Shree Sikotardham design option</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Vadodara:wght@400;600&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;scroll-padding-top:80px}img{display:block;width:100%;height:100%;object-fit:cover}
+nav{scrollbar-width:none}ul{list-style:none}iframe{width:100%;height:340px;border:0}a{color:inherit}:focus-visible{outline:3px solid #e8a200;outline-offset:3px}
+h1,h2,h3{line-height:1.15;text-wrap:balance;font-weight:400}h4{font-size:1.05rem}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+body{font:18px/1.6 "Hind Vadodara",sans-serif;background:#fff;color:#201a17;padding:40px 5vw}h1{font-weight:600;margin-bottom:24px}h2{margin:36px 0 10px;font-weight:600}
+ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}li a{display:block;text-decoration:none;border:1px solid #ccc;border-radius:12px;overflow:hidden}figure{aspect-ratio:4/3;overflow:hidden}li div{padding:16px}img{object-position:top}
+
+
+</style></head><body data-theme="">
+
+<h1>Shree Sikotardham: choose a design</h1><ul><li><a href="a-mandap.html"><figure><img class="" src="https://lh3.googleusercontent.com/d/1IWRbe5nFgB7tj0MCHrWKWDZUz3ST6k2l=w600" srcset="https://lh3.googleusercontent.com/d/1IWRbe5nFgB7tj0MCHrWKWDZUz3ST6k2l=w400 400w, https://lh3.googleusercontent.com/d/1IWRbe5nFgB7tj0MCHrWKWDZUz3ST6k2l=w600 600w" sizes="(max-width:640px) 92vw, 420px" alt="" loading="lazy" decoding="async"></figure><div><h4>A. Mandap</h4><p>White marble and inlay colours, three arched shrines on top. Calm and formal.</p></div></a></li><li><a href="e-lippan.html"><figure><img class="" src="https://lh3.googleusercontent.com/d/1ZTS7DrHla88qbYQf0ksXqmTXNO1gafM8=w600" srcset="https://lh3.googleusercontent.com/d/1ZTS7DrHla88qbYQf0ksXqmTXNO1gafM8=w400 400w, https://lh3.googleusercontent.com/d/1ZTS7DrHla88qbYQf0ksXqmTXNO1gafM8=w600 600w" sizes="(max-width:640px) 92vw, 420px" alt="" loading="lazy" decoding="async"></figure><div><h4>B. Lippan</h4><p>Kutch Lippan: white clay relief and cut mirrors on a kumkum red wall, with marigold and green, mirror roundel round darshan.</p></div></a></li></ul>
+
+<script>
+(function(){
+  var p=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Kolkata",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(new Date()).split(":");
+  var m=+p[0]*60+ +p[1];
+  var open=(m>=420&&m<720)||(m>=960&&m<1230);
+  var text=open?"Darshan is open, closes "+(m<720?"12:00 pm":"8:30 pm"):"Darshan closed, opens "+(m>=420&&m<960?"4:00 pm":"7:00 am");
+  var aarti=m<1140?"Today 7:00 pm":"Tomorrow 7:00 pm";
+  document.querySelectorAll("[data-status]").forEach(function(e){e.textContent=text;e.classList.add(open?"open":"shut")});
+  document.querySelectorAll("[data-aarti]").forEach(function(e){e.textContent=aarti});
+  var n=document.querySelector("[data-now]");
+  if(n){if(m<360||m>1320)n.hidden=true;else n.style.left=((m-360)/960*100)+"%"}
+})();
+</script>
+
+</body></html>
