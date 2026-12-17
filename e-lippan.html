@@ -28,7 +28,7 @@ header{background:var(--deep);color:var(--clay)}header strong{font:1.5rem Kurale
 .notice{background:var(--ochre)}
 .hero{background:var(--mud);color:var(--clay);padding:48px 5vw;display:grid;grid-template-columns:1fr minmax(0,620px);gap:4vw;align-items:center}
 h1{font-size:clamp(2.8rem,5.5vw,5rem)}.mantra{color:var(--ochre)}
-.medal{position:relative;width:100%;max-width:620px;aspect-ratio:1;margin:auto}.medal svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.ring{transform-origin:250px 250px}
+.medal{position:relative;width:100%;max-width:620px;aspect-ratio:1;margin:auto}.medal svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .medal figure{position:absolute;inset:24.5%;border-radius:50%;overflow:hidden}.medal img{object-position:center 16%}
 .status{margin-top:22px;background:var(--clay);color:var(--deep);padding:10px 22px;border-radius:40px}
 .band{height:52px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2244%22%20height%3D%2244%22%20viewBox%3D%220%200%2044%2044%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23d99a2b%22%20stroke-width%3D%225%22%20transform%3D%22translate(1%202)%22%3E%3Cpath%20d%3D%22M22%200L44%2022L22%2044L0%2022Z%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M22%200L44%2022L22%2044L0%2022Z%22%20fill%3D%22none%22%20stroke%3D%22%23fff8ea%22%20stroke-width%3D%224%22%2F%3E%3Ccircle%20cx%3D%2222%22%20cy%3D%2222%22%20r%3D%227%22%20fill%3D%22%23c3d2dd%22%20stroke%3D%22%23fff8ea%22%20stroke-width%3D%223%22%2F%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2220%22%20r%3D%222.5%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%220%22%20cy%3D%220%22%20r%3D%224%22%20fill%3D%22%23c3d2dd%22%2F%3E%3Ccircle%20cx%3D%2244%22%20cy%3D%220%22%20r%3D%224%22%20fill%3D%22%23c3d2dd%22%2F%3E%3Ccircle%20cx%3D%220%22%20cy%3D%2244%22%20r%3D%224%22%20fill%3D%22%23c3d2dd%22%2F%3E%3Ccircle%20cx%3D%2244%22%20cy%3D%2244%22%20r%3D%224%22%20fill%3D%22%23c3d2dd%22%2F%3E%3C%2Fsvg%3E") repeat-x center var(--mud);border-block:5px solid var(--clay);background-size:44px 44px}
@@ -153,7 +153,7 @@ Your area, Your city 000 000</p><a class="open" href="https://www.google.com/map
     var t=document.body.dataset.theme;
     if(t==="mandap")gsap.from(".triptych figure",{y:60,autoAlpha:0,duration:.9,stagger:{each:.15,from:"center"},ease:"power3.out"});
     if(t==="pachedi")gsap.from(".box,.ship",{y:40,autoAlpha:0,duration:.9,stagger:.2,ease:"power3.out"});
-    if(t==="lippan")gsap.from(".medal .ring",{scale:.6,autoAlpha:0,duration:.7,stagger:{each:.1,from:"end"},ease:"back.out(1.4)"});
+    if(t==="lippan")gsap.from(".medal .ring",{autoAlpha:0,duration:.7,stagger:{each:.1,from:"end"}});
   });
   // Larger screens only: gentle scroll depth and reveals.
   mm.add("(min-width: 821px) and (prefers-reduced-motion: no-preference)",function(){
@@ -161,7 +161,7 @@ Your area, Your city 000 000</p><a class="open" href="https://www.google.com/map
     if(t==="mandap")gsap.to(".triptych figure:not(:nth-child(2))",{y:-50,ease:"none",scrollTrigger:{trigger:".triptych",start:"top 80%",end:"bottom top",scrub:.5}});
     if(t==="pachedi")gsap.fromTo(".box,.ship",{rotation:-.7},{rotation:.7,transformOrigin:"50% 100%",duration:3.5,yoyo:true,repeat:-1,delay:1.4,ease:"sine.inOut"});
     if(t==="pachedi")gsap.to(".sea",{backgroundPositionX:"-288px",ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:.5}});
-    if(t==="lippan")gsap.utils.toArray(".medal .ring").forEach(function(r,i){gsap.to(r,{rotation:(i%2?-1:1)*45,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:.6}})});
+    if(t==="lippan")gsap.utils.toArray(".medal .ring").forEach(function(r,i){gsap.fromTo(r,{attr:{transform:"rotate(0 250 250)"}},{attr:{transform:"rotate("+(i%2?-45:45)+" 250 250)"},ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:.6}})});
     gsap.utils.toArray({mandap:".ev,.plaque",pachedi:".ev,.panel",lippan:".ev,.panel"}[t]).forEach(function(el){
       gsap.from(el,{y:36,autoAlpha:0,duration:.6,scrollTrigger:{trigger:el,start:"top 88%",once:true}});
     });
